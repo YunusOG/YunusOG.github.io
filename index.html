@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Yunus Ogan — Cloud & Security Engineer</title>
+<title>Yunus Ogan | Cloud & Security Engineer</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -94,7 +94,7 @@
     font-size: 13px;
     color: var(--text-dim);
   }
-  .hero-meta b { color: var(--text); font-weight: 500; }
+  .hero-meta b { color: var(--text); font-weight: 500; margin-right: 6px; }
 
   /* ---- section shell ---- */
   section { padding: 48px 0; border-top: 1px solid var(--line); }
@@ -176,6 +176,39 @@
     border-radius: 4px;
   }
   .entry-link { margin-top: 14px; font-family: var(--mono); font-size: 13px; }
+
+
+  /* ---- hunt panel (KQL) ---- */
+  .hunt {
+    margin-top: 40px;
+    border: 1px solid var(--line);
+    border-left: 2px solid var(--copper);
+    background: var(--bg-raised);
+    border-radius: 6px;
+    overflow: hidden;
+  }
+  .hunt-bar {
+    display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 18px;
+    border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+  }
+  .hunt-bar b { color: var(--text); font-weight: 500; }
+  .hunt pre {
+    margin: 0; padding: 18px; overflow-x: auto;
+    font-family: var(--mono); font-size: 13px; line-height: 1.75; color: var(--text);
+  }
+  .hunt .c { color: var(--text-dim); }
+  .hunt .k { color: var(--copper); }
+  .hunt .s { color: var(--blue); }
+  .hunt .ln { display: block; opacity: 0; animation: reveal .3s ease forwards; }
+  @keyframes reveal { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+  .hunt-foot {
+    padding: 10px 18px 14px;
+    border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px; color: var(--text-dim);
+  }
+  .section-intro { color: var(--text-dim); font-size: 15px; max-width: 60ch; margin: -14px 0 24px; }
 
   /* ---- certifications timeline ---- */
   .cert-timeline {
@@ -303,6 +336,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     .caret { animation: none; opacity: 1; }
+    .hunt .ln { animation: none; opacity: 1; }
     html { scroll-behavior: auto; }
   }
 </style>
@@ -313,6 +347,7 @@
   <div class="wrap navrow">
     <div class="brand">yunus<span>@</span>ogan</div>
     <nav>
+      <a href="#cases">cases</a>
       <a href="#work">work</a>
       <a href="#certs">certifications</a>
       <a href="#contact">contact</a>
@@ -330,17 +365,97 @@
     cloud security work within NATO and EU institutions.
   </p>
   <div class="hero-meta">
-    <span><b>Based</b> — Mechelen, Belgium</span>
-    <span><b>Languages</b> — Dutch, English, French</span>
-    <span><b>Eligible</b> — NATO member state national</span>
+    <span><b>Based</b>Mechelen, Belgium</span>
+    <span><b>Languages</b>Dutch, English, French</span>
+    <span><b>Eligible</b>NATO member state national</span>
   </div>
+
+  <figure class="hunt" aria-label="KQL hunting query from a real investigation">
+    <div class="hunt-bar"><b>hunt_devicecode.kql</b><span>Entra ID / SigninLogs</span></div>
+<pre><code><span class="ln c" style="animation-delay:.2s">// who signed in with device code flow, and from where?</span><span class="ln" style="animation-delay:.4s">SigninLogs</span><span class="ln" style="animation-delay:.6s">| <span class="k">where</span> TimeGenerated &gt; <span class="k">ago</span>(30d)</span><span class="ln" style="animation-delay:.8s">| <span class="k">where</span> AuthenticationProtocol == <span class="s">"deviceCode"</span></span><span class="ln" style="animation-delay:1s">| <span class="k">summarize</span> Attempts = <span class="k">count</span>(),</span><span class="ln" style="animation-delay:1.2s">            IPs  = <span class="k">make_set</span>(IPAddress),</span><span class="ln" style="animation-delay:1.4s">            Apps = <span class="k">make_set</span>(AppDisplayName)</span><span class="ln" style="animation-delay:1.6s">    <span class="k">by</span> UserPrincipalName</span><span class="ln" style="animation-delay:1.8s">| <span class="k">order by</span> Attempts <span class="k">desc</span></span></code></pre>
+    <div class="hunt-foot">first query on a real account takeover. <a href="#cases">read the case</a></div>
+  </figure>
 </div>
+
+<section id="cases">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Case studies</h2>
+      <span class="count">4 entries</span>
+    </div>
+    <p class="section-intro">Real incidents and requests from customer environments, anonymised. Client names and identifying details are left out on purpose.</p>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Account takeover through device code phishing</div>
+        <span class="entry-tag tag-copper">incident</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>A user was phished with a device code prompt. The attacker got a valid session without ever knowing the password, so MFA did not stop it.</dd>
+        <dt>action</dt>
+        <dd>Reconstructed the timeline from Entra ID sign-in and audit logs, separated attacker sessions from the user's own, revoked sessions and tokens, and checked mailbox rules and app consents for persistence.</dd>
+        <dt>result</dt>
+        <dd>Account contained, a written timeline for the customer, and a Conditional Access recommendation to block device code flow for users who don't need it.</dd>
+      </dl>
+      <div class="entry-stack"><span>KQL</span><span>Entra ID</span><span>Conditional Access</span><span>Exchange Online</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Letting apps send mail without tenant-wide access</div>
+        <span class="entry-tag tag-blue">least privilege</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>Internal applications needed to send email from specific mailboxes. The quick fix, Mail.Send for the whole tenant, would let one compromised app send as anyone.</dd>
+        <dt>action</dt>
+        <dd>Gave the app a managed identity and scoped it with an Exchange Online application access policy to a mail-enabled security group holding only the allowed mailboxes. Verified that access outside the group is denied.</dd>
+        <dt>result</dt>
+        <dd>No stored secrets, and the blast radius limited to the mailboxes that actually need it.</dd>
+      </dl>
+      <div class="entry-stack"><span>Managed Identity</span><span>Microsoft Graph</span><span>Exchange Online PowerShell</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">An AI coding agent on a managed laptop</div>
+        <span class="entry-tag tag-copper">ai security</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>Defender raised a screen capture alert on an endpoint. The source was an AI coding agent the user ran with permission to execute commands locally.</dd>
+        <dt>action</dt>
+        <dd>Triaged the alert, confirmed it was the agent and not malware, and wrote up the wider question: what can an agent with execution rights reach on a managed device, and which controls should apply?</dd>
+        <dt>result</dt>
+        <dd>A policy discussion on AI agents with execution rights, instead of a closed ticket that comes back next month.</dd>
+      </dl>
+      <div class="entry-stack"><span>Defender for Endpoint</span><span>Intune</span><span>AI Agents</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">A disclosure report that was also a scam attempt</div>
+        <span class="entry-tag tag-blue">vulnerability</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>A customer received a responsible disclosure report about an exposed phpinfo page on their public WordPress server. The reporter asked for payment to a crypto wallet and signed with a name that didn't match the sending address.</dd>
+        <dt>action</dt>
+        <dd>Verified the finding independently, removed the exposed file, and hardened Apache: blocked backup and editor leftovers (.bak, .old, .swp, .sql), hid version-revealing files, and moved an old config backup out of the web root.</dd>
+        <dt>result</dt>
+        <dd>Real issue fixed the same day. The reporter was credited through the customer's own disclosure process, without a payout.</dd>
+      </dl>
+      <div class="entry-stack"><span>Linux</span><span>Apache</span><span>WordPress</span><span>Hardening</span></div>
+    </div>
+  </div>
+</section>
 
 <section id="work">
   <div class="wrap">
     <div class="section-head">
       <h2>Selected work</h2>
-      <span class="count">4 entries</span>
+      <span class="count">3 entries</span>
     </div>
 
     <div class="entry">
@@ -350,7 +465,7 @@
       </div>
       <dl class="entry-body">
         <dt>context</dt>
-        <dd>Infrastructure was provisioned manually across customer tenants — inconsistent, slow to audit, prone to configuration drift.</dd>
+        <dd>Infrastructure was provisioned manually across customer tenants: inconsistent, slow to audit, prone to configuration drift.</dd>
         <dt>action</dt>
         <dd>Built a Bicep-based landing zone pipeline using the AzOps accelerator for Git-driven, policy-enforced deployments, plus a private module registry of reusable templates.</dd>
         <dt>result</dt>
@@ -368,11 +483,11 @@
       </div>
       <dl class="entry-body">
         <dt>context</dt>
-        <dd>Findings arrive constantly across many environments — the hard part isn't finding vulnerabilities, it's triaging which ones actually matter first.</dd>
+        <dd>Findings arrive constantly across many environments. The hard part isn't finding vulnerabilities, it's triaging which ones actually matter first.</dd>
         <dt>action</dt>
         <dd>Run CVE analysis and CVSS scoring on identified vulnerabilities, prioritise by exploitability and business impact rather than score alone, and track remediation through to patching and verification.</dd>
         <dt>result</dt>
-        <dd>Consistent, repeatable process across customer environments instead of ad hoc firefighting — remediation tracked to closure, not just flagged.</dd>
+        <dd>Consistent, repeatable process across customer environments instead of ad hoc firefighting. Remediation tracked to closure, not just flagged.</dd>
       </dl>
       <div class="entry-stack">
         <span>CVE Analysis</span><span>CVSS</span><span>Patch Management</span><span>Risk Prioritisation</span>
@@ -381,12 +496,12 @@
 
     <div class="entry">
       <div class="entry-top">
-        <div class="entry-title">Azure AI Foundry — securing AI workloads</div>
+        <div class="entry-title">Azure AI Foundry: securing AI workloads</div>
         <span class="entry-tag tag-blue">hands-on</span>
       </div>
       <dl class="entry-body">
         <dt>context</dt>
-        <dd>Wanted hands-on depth in AI security rather than treating it as a theory topic — deployment, identity, and containment around a model, not just the model itself.</dd>
+        <dd>Wanted hands-on depth in AI security rather than treating it as a theory topic: deployment, identity, and containment around a model, not just the model itself.</dd>
         <dt>action</dt>
         <dd>Deployed models and endpoints in Foundry, built the surrounding network and identity layer (private endpoints, RBAC, managed identities), and configured guardrails to bound model behaviour.</dd>
         <dt>result</dt>
@@ -397,23 +512,6 @@
       </div>
     </div>
 
-    <div class="entry">
-      <div class="entry-top">
-        <div class="entry-title">Building toward defence-sector security work</div>
-        <span class="entry-tag tag-copper">ongoing</span>
-      </div>
-      <dl class="entry-body">
-        <dt>context</dt>
-        <dd>As a Belgian national, NATO and EU institutional security roles are a realistic long-term target — but they demand deeper, demonstrable practical experience first.</dd>
-        <dt>action</dt>
-        <dd>Deepening hands-on skills in vulnerability assessment, system hardening, and network security through TryHackMe labs, alongside Microsoft SC-500 (Cloud and AI Security Engineer).</dd>
-        <dt>result</dt>
-        <dd>In progress, deliberately sequenced: cloud security and vulnerability management depth now, NATO/EU-eligible experience over the next few years.</dd>
-      </dl>
-      <div class="entry-stack">
-        <span>Hardening</span><span>Network Security</span><span>SC-500</span><span>MITRE ATT&CK</span>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -443,7 +541,7 @@
   <div class="wrap">
     <div class="section-head">
       <h2>Certifications</h2>
-      <span class="count">6 held · 1 in progress</span>
+      <span class="count">6 held, 1 in progress</span>
     </div>
     <div class="cert-timeline">
       <div class="cert-row">
@@ -465,7 +563,7 @@
         <div class="cert-year">2026</div>
         <div class="cert-dot"></div>
         <div class="cert-items">
-          <div class="cert-chip">SC-900 — Microsoft</div>
+          <div class="cert-chip">Microsoft SC-900</div>
           <div class="cert-chip">Fortinet Certified Fundamentals</div>
           <div class="cert-chip">ISC2 Certified in Cybersecurity</div>
         </div>
@@ -474,7 +572,7 @@
         <div class="cert-year">now</div>
         <div class="cert-dot"></div>
         <div class="cert-items">
-          <div class="cert-chip pending">SC-500 — Cloud and AI Security Engineer <span>in progress</span></div>
+          <div class="cert-chip pending">SC-500 Cloud and AI Security Engineer <span>in progress</span></div>
         </div>
       </div>
     </div>
@@ -499,7 +597,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Yunus Ogan — last updated 2026</div>
+  <div class="wrap">Yunus Ogan, last updated 2026</div>
 </footer>
 
 </body>

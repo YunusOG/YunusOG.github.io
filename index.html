@@ -357,6 +357,9 @@
     color: var(--text-dim);
   }
 
+  .footrow { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+  #visits b { color: var(--blue); font-weight: 500; }
+
   @media (max-width: 640px) {
     h1 { font-size: 30px; }
     .cert-row { grid-template-columns: 38px 20px 1fr; }
@@ -760,9 +763,19 @@
 </section>
 
 <footer>
-  <div class="wrap">Yunus Ogan, last updated November 2026</div>
+  <div class="wrap footrow"><span>Yunus Ogan, last updated November 2026</span><span id="visits" hidden></span></div>
 </footer>
 
 <script data-goatcounter="https://yunusog.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+  fetch('https://yunusog.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => {
+      const el = document.getElementById('visits');
+      el.innerHTML = '~/visits <b>' + d.count + '</b>';
+      el.hidden = false;
+    })
+    .catch(() => {});
+</script>
 </body>
 </html>

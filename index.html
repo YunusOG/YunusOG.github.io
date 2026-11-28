@@ -55,6 +55,7 @@
   .navrow { display: flex; justify-content: space-between; align-items: center; }
   .brand { font-family: var(--mono); font-size: 14px; color: var(--text); }
   .brand span { color: var(--blue); }
+  .brand:hover { text-decoration: none; color: var(--blue); }
   nav { display: flex; gap: 22px; font-family: var(--mono); font-size: 13px; }
   nav a { color: var(--text-dim); }
   nav a:hover { color: var(--text); text-decoration: none; }
@@ -392,11 +393,11 @@
   }
 </style>
 </head>
-<body>
+<body id="top">
 
 <header>
   <div class="wrap navrow">
-    <div class="brand">yunus<span>@</span>ogan</div>
+    <a class="brand" href="#top" aria-label="Back to top">yunus<span>@</span>ogan</a>
     <nav>
       <a href="#stack">what i do</a>
       <a href="#cases">cases</a>

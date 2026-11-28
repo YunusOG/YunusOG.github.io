@@ -5,7 +5,13 @@
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛰️</text></svg>">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Yunus Ogan | Cloud & Security Engineer</title>
+<meta name="description" content="Yunus Ogan, cloud and security engineer in Belgium. Vulnerability remediation, endpoint hardening, identity, data protection and AI governance on Microsoft 365 and Azure.">
+<meta property="og:title" content="Yunus Ogan | Cloud & Security Engineer">
+<meta property="og:description" content="Vulnerability remediation, endpoint hardening, identity, data protection and AI governance on Microsoft 365 and Azure.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://yunusog.github.io/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -41,7 +47,7 @@
     position: sticky; top: 0;
     padding-top: calc(18px + env(safe-area-inset-top, 0px));
     padding-bottom: 18px;
-    background: rgba(16,21,27,0.92);
+    background: color-mix(in srgb, var(--bg) 92%, transparent);
     backdrop-filter: blur(6px);
     border-bottom: 1px solid var(--line);
     z-index: 10;
@@ -54,7 +60,7 @@
   nav a:hover { color: var(--text); text-decoration: none; }
 
   /* ---- hero: terminal line ---- */
-  .hero { padding: 72px 0 56px; }
+  .hero { padding-top: 72px; padding-bottom: 56px; }
   .prompt {
     font-family: var(--mono);
     font-size: 14px;
@@ -76,7 +82,7 @@
     font-weight: 700;
     font-size: 38px;
     line-height: 1.15;
-    max-width: 14ch;
+    max-width: 22ch;
     letter-spacing: -0.01em;
   }
   .hero p.lede {
@@ -124,6 +130,15 @@
     margin-bottom: 16px;
   }
   .entry:last-child { margin-bottom: 0; }
+  details.more summary {
+    list-style: none; cursor: pointer; margin-top: 4px;
+    font-family: var(--mono); font-size: 13px; color: var(--blue);
+    padding: 12px 0;
+  }
+  details.more summary::-webkit-details-marker { display: none; }
+  details.more summary::before { content: "+ "; }
+  details.more[open] summary::before { content: "- "; }
+  details.more[open] summary { margin-bottom: 12px; }
   .entry:has(.tag-blue) { border-left-color: var(--blue); }
   .entry:has(.tag-copper) { border-left-color: var(--copper); }
   .entry-top {
@@ -210,6 +225,32 @@
   }
   .section-intro { color: var(--text-dim); font-size: 15px; max-width: 60ch; margin: -14px 0 24px; }
 
+  /* ---- what I do grid ---- */
+  .domains {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .domain {
+    border: 1px solid var(--line);
+    background: var(--bg-raised);
+    border-radius: 6px;
+    padding: 18px 20px;
+  }
+  .domain-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 10px;
+  }
+  .domain h3 { font-size: 15px; font-weight: 700; }
+  .freq {
+    font-family: var(--mono); font-size: 11px; white-space: nowrap;
+  }
+  .freq.daily { color: var(--blue); }
+  .freq.regular { color: var(--text-dim); }
+  .freq.learning { color: var(--copper); }
+  .domain p { margin-top: 8px; font-size: 14px; color: var(--text-dim); }
+  .domain .entry-stack { margin-top: 12px; }
+  .domain.wide { grid-column: 1 / -1; border-style: dashed; border-color: #3a2f22; }
+
   /* ---- certifications timeline ---- */
   .cert-timeline {
     position: relative;
@@ -268,6 +309,8 @@
     padding: 8px 14px;
     border-radius: 6px;
   }
+  .cert-chip.sm { font-size: 13px; padding: 6px 11px; }
+  .cert-label { flex-basis: 100%; font-family: var(--mono); font-size: 12px; color: var(--blue); padding-top: 4px; }
   .cert-chip.pending {
     border-style: dashed;
     border-color: #3a2f22;
@@ -284,13 +327,14 @@
   /* ---- track record strip ---- */
   .stats {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(2, 1fr);
     gap: 1px;
     background: var(--line);
     border: 1px solid var(--line);
     border-radius: 6px;
     overflow: hidden;
   }
+  .stats-sec { padding-top: 0; border-top: 0; }
   .stat { background: var(--bg-raised); padding: 18px 16px; }
   .stat .num { font-family: var(--mono); font-size: 22px; color: var(--blue); font-weight: 600; }
   .stat .label { font-size: 13px; color: var(--text-dim); margin-top: 4px; }
@@ -318,7 +362,11 @@
     .cert-row { grid-template-columns: 38px 20px 1fr; }
     .cert-timeline::before { left: 46px; }
     .stats { grid-template-columns: 1fr; }
-    nav { gap: 14px; font-size: 12px; }
+    .domains { grid-template-columns: 1fr; }
+    .navrow { gap: 14px; }
+    nav { gap: 14px; font-size: 12px; overflow-x: auto; white-space: nowrap; scrollbar-width: none; min-width: 0; }
+    nav::-webkit-scrollbar { display: none; }
+    .brand { flex-shrink: 0; }
   }
 
   @media (prefers-color-scheme: light) {
@@ -347,6 +395,7 @@
   <div class="wrap navrow">
     <div class="brand">yunus<span>@</span>ogan</div>
     <nav>
+      <a href="#stack">what i do</a>
       <a href="#cases">cases</a>
       <a href="#work">work</a>
       <a href="#certs">certifications</a>
@@ -359,10 +408,12 @@
   <div class="prompt">~/career/status --current<span class="caret"></span></div>
   <h1>Cloud & security engineer, building toward defence-sector work.</h1>
   <p class="lede">
-    I harden and automate Microsoft Azure infrastructure for around 25 customer
-    environments at an MSP in Belgium. Day to day: identity and access, vulnerability
-    management, infrastructure as code, and DevSecOps. Long term, I'm building toward
-    cloud security work within NATO and EU institutions.
+    I secure Microsoft 365 and Azure environments at an MSP in Belgium, from around
+    25 customer tenants to a multinational with offices in about ten European countries.
+    Day to day: running vulnerability remediation, rebuilding and hardening endpoints,
+    tightening identity and device access, and supporting data protection, ISO 27001 and
+    AI governance work. Long term, I'm building toward cloud security work within NATO
+    and EU institutions.
   </p>
   <div class="hero-meta">
     <span><b>Based</b>Mechelen, Belgium</span>
@@ -377,13 +428,134 @@
   </figure>
 </div>
 
+<section class="stats-sec">
+  <div class="wrap">
+    <div class="stats">
+      <div class="stat">
+        <div class="num">~10</div>
+        <div class="label">countries in one remediation program</div>
+      </div>
+      <div class="stat">
+        <div class="num">~25</div>
+        <div class="label">customer tenants supported via delegated access</div>
+      </div>
+      <div class="stat">
+        <div class="num">6</div>
+        <div class="label">colleagues onboarded through an IaC guide I wrote</div>
+      </div>
+      <div class="stat">
+        <div class="num">9</div>
+        <div class="label">Microsoft Applied Skills credentials earned</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>What I do</h2>
+      <span class="count">multi-tenant, via GDAP</span>
+    </div>
+    <p class="section-intro">The work behind the case studies, grouped by area. Honest about frequency: what I do every day, what comes up regularly, and what I'm still learning.</p>
+
+    <div class="domains">
+      <div class="domain">
+        <div class="domain-head"><h3>Identity &amp; access</h3><span class="freq daily">daily</span></div>
+        <p>Conditional Access and MFA policies, documented exceptions with compensating controls, blocking unmanaged devices, and least-privilege access across tenants.</p>
+        <div class="entry-stack"><span>Entra ID</span><span>Conditional Access</span><span>GDAP</span><span>RBAC</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Endpoint security</h3><span class="freq daily">daily</span></div>
+        <p>Device onboarding and compliance, rebuilding devices that can't be patched via Autopilot, Windows 11 upgrades, driver and third-party app updates in waves.</p>
+        <div class="entry-stack"><span>Defender for Endpoint</span><span>Intune</span><span>Autopilot</span><span>Patch My PC</span><span>IGEL UMS</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Detection &amp; investigation</h3><span class="freq regular">regular</span></div>
+        <p>Following an alert or a suspicious sign-in back to what actually happened: sign-in and audit logs, KQL hunting, containment, and a written timeline for the customer.</p>
+        <div class="entry-stack"><span>KQL</span><span>Defender XDR</span><span>Entra sign-in logs</span><span>Incident response</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Vulnerability management</h3><span class="freq daily">daily</span></div>
+        <p>A daily remediation routine, country by country: prioritising by exploitability, removing vulnerable software, and reporting progress to a security committee.</p>
+        <div class="entry-stack"><span>CVE analysis</span><span>CVSS</span><span>Patch management</span><span>Hardening</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Cloud &amp; infrastructure as code</h3><span class="freq regular">regular</span></div>
+        <p>Azure resources deployed through code and pipelines instead of the portal, so changes are reviewed, repeatable and auditable.</p>
+        <div class="entry-stack"><span>Azure</span><span>Bicep</span><span>Azure DevOps</span><span>CI/CD</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Microsoft 365 &amp; automation</h3><span class="freq daily">daily</span></div>
+        <p>Exchange Online, Teams and tenant administration, with PowerShell scripts for the tasks that repeat across many tenants.</p>
+        <div class="entry-stack"><span>PowerShell</span><span>Exchange Online</span><span>Microsoft Graph</span><span>Bash</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>Data protection &amp; compliance</h3><span class="freq regular">regular</span></div>
+        <p>Supporting DLP and data classification projects, Purview role design, and the technical side of an ISO 27001 certification.</p>
+        <div class="entry-stack"><span>Microsoft Purview</span><span>DLP</span><span>ISO 27001</span><span>Audit logs</span></div>
+      </div>
+
+      <div class="domain">
+        <div class="domain-head"><h3>AI governance</h3><span class="freq regular">regular</span></div>
+        <p>Limiting generative AI tools to approved users, scoping access and permissions for an AI assistant pilot, and security reviews of internal AI apps.</p>
+        <div class="entry-stack"><span>Copilot</span><span>GenAI policy</span><span>App permissions</span><span>Risk review</span></div>
+      </div>
+
+      <div class="domain wide">
+        <div class="domain-head"><h3>Currently learning</h3><span class="freq learning">learning</span></div>
+        <p>Deepening cloud security and detection engineering, and broadening beyond the Microsoft stack.</p>
+        <div class="entry-stack"><span>SC-500</span><span>Microsoft Sentinel</span><span>Terraform</span><span>Kubernetes</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section id="cases">
   <div class="wrap">
     <div class="section-head">
       <h2>Case studies</h2>
-      <span class="count">4 entries</span>
+      <span class="count">6 entries</span>
     </div>
     <p class="section-intro">Real incidents and requests from customer environments, anonymised. Client names and identifying details are left out on purpose.</p>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Vulnerability remediation across ~10 countries</div>
+        <span class="entry-tag tag-blue">program</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>A multinational customer with offices across Europe had a long tail of open vulnerabilities in Defender, spread over local IT teams that each worked differently.</dd>
+        <dt>action</dt>
+        <dd>Set up a fixed daily remediation block, worked through the estate one country at a time, removed or updated vulnerable software, and rolled out driver and app updates in waves through Intune. Built patch lists for the customer's security committee and tracked every finding to a verified fix.</dd>
+        <dt>result</dt>
+        <dd>The first countries cleaned up within weeks, the rest following. Also a clear list of what was slowing it down (offline devices, stale records, pending decisions) and concrete proposals to automate it: default third-party patching, remediation scripts, firm update deadlines.</dd>
+      </dl>
+      <div class="entry-stack"><span>Defender Vulnerability Management</span><span>Intune</span><span>Patch My PC</span><span>Reporting</span></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-top">
+        <div class="entry-title">Phishing campaign against 47 users</div>
+        <span class="entry-tag tag-copper">incident</span>
+      </div>
+      <dl class="entry-body">
+        <dt>context</dt>
+        <dd>A credential phishing mail landed in 47 mailboxes at once. Three users clicked the link.</dd>
+        <dt>action</dt>
+        <dd>Purged the message from every mailbox, blocked the sender, then reviewed sign-in logs for the three users who clicked to look for signs of a compromised account.</dd>
+        <dt>result</dt>
+        <dd>No compromise found, the campaign removed tenant-wide, and confirmation with the affected users handled through the local IT teams.</dd>
+      </dl>
+      <div class="entry-stack"><span>Defender for Office 365</span><span>Threat Explorer</span><span>Entra sign-in logs</span></div>
+    </div>
 
     <div class="entry">
       <div class="entry-top">
@@ -401,6 +573,8 @@
       <div class="entry-stack"><span>KQL</span><span>Entra ID</span><span>Conditional Access</span><span>Exchange Online</span></div>
     </div>
 
+    <details class="more">
+      <summary>show 3 more cases</summary>
     <div class="entry">
       <div class="entry-top">
         <div class="entry-title">Letting apps send mail without tenant-wide access</div>
@@ -448,6 +622,7 @@
       </dl>
       <div class="entry-stack"><span>Linux</span><span>Apache</span><span>WordPress</span><span>Hardening</span></div>
     </div>
+    </details>
   </div>
 </section>
 
@@ -478,19 +653,19 @@
 
     <div class="entry">
       <div class="entry-top">
-        <div class="entry-title">Vulnerability management across ~25 tenants</div>
-        <span class="entry-tag tag-blue">ongoing</span>
+        <div class="entry-title">Rebuilding devices that can't be patched</div>
+        <span class="entry-tag tag-blue">in production</span>
       </div>
       <dl class="entry-body">
         <dt>context</dt>
-        <dd>Findings arrive constantly across many environments. The hard part isn't finding vulnerabilities, it's triaging which ones actually matter first.</dd>
+        <dd>A handful of laptops had broken Windows Update and 24 to 36 exploitable CVEs each. Repairing them one by one would take longer than starting over.</dd>
         <dt>action</dt>
-        <dd>Run CVE analysis and CVSS scoring on identified vulnerabilities, prioritise by exploitability and business impact rather than score alone, and track remediation through to patching and verification.</dd>
+        <dd>Reset them and set them up again through Autopilot, with Patch My PC handling third-party apps, straight onto the latest Windows 11 release. Coordinated time slots with local IT in each country.</dd>
         <dt>result</dt>
-        <dd>Consistent, repeatable process across customer environments instead of ad hoc firefighting. Remediation tracked to closure, not just flagged.</dd>
+        <dd>Highest-exposure devices brought back to a clean, fully patched baseline. The same flow is now being tested as the standard for every new laptop.</dd>
       </dl>
       <div class="entry-stack">
-        <span>CVE Analysis</span><span>CVSS</span><span>Patch Management</span><span>Risk Prioritisation</span>
+        <span>Autopilot</span><span>Intune</span><span>Patch My PC</span><span>Windows 11</span>
       </div>
     </div>
 
@@ -515,33 +690,12 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="section-head">
-      <h2>Track record</h2>
-    </div>
-    <div class="stats">
-      <div class="stat">
-        <div class="num">~25</div>
-        <div class="label">customer tenants supported via delegated access</div>
-      </div>
-      <div class="stat">
-        <div class="num">6</div>
-        <div class="label">colleagues onboarded through an IaC guide I wrote</div>
-      </div>
-      <div class="stat">
-        <div class="num">7</div>
-        <div class="label">Microsoft Applied Skills credentials earned</div>
-      </div>
-    </div>
-  </div>
-</section>
 
 <section id="certs">
   <div class="wrap">
     <div class="section-head">
       <h2>Certifications</h2>
-      <span class="count">6 held, 1 in progress</span>
+      <span class="count">6 certs, 9 applied skills, 1 in progress</span>
     </div>
     <div class="cert-timeline">
       <div class="cert-row">
@@ -549,12 +703,6 @@
         <div class="cert-dot"></div>
         <div class="cert-items">
           <div class="cert-chip">IGEL Certified Professional</div>
-        </div>
-      </div>
-      <div class="cert-row">
-        <div class="cert-year">2025</div>
-        <div class="cert-dot"></div>
-        <div class="cert-items">
           <div class="cert-chip">Cisco Endpoint Security & Network Defense</div>
           <div class="cert-chip">Cisco Ethical Hacker</div>
         </div>
@@ -566,6 +714,22 @@
           <div class="cert-chip">Microsoft SC-900</div>
           <div class="cert-chip">Fortinet Certified Fundamentals</div>
           <div class="cert-chip">ISC2 Certified in Cybersecurity</div>
+        </div>
+      </div>
+      <div class="cert-row">
+        <div class="cert-year"></div>
+        <div class="cert-dot"></div>
+        <div class="cert-items">
+          <div class="cert-label">Microsoft Applied Skills</div>
+          <div class="cert-chip sm">Defend against cyberthreats with Defender XDR</div>
+          <div class="cert-chip sm">Identities and access with Entra</div>
+          <div class="cert-chip sm">Secure AI solutions in the cloud</div>
+          <div class="cert-chip sm">Agents in Microsoft Foundry</div>
+          <div class="cert-chip sm">MCP tools with Foundry agents</div>
+          <div class="cert-chip sm">Azure management tasks</div>
+          <div class="cert-chip sm">Generative AI chat app</div>
+          <div class="cert-chip sm">Reports with AI research agents</div>
+          <div class="cert-chip sm">GitHub Copilot issue resolution</div>
         </div>
       </div>
       <div class="cert-row cert-row-pending">
@@ -585,9 +749,8 @@
       <h2>Get in touch</h2>
     </div>
     <p style="color:var(--text-dim); max-width:52ch;">
-      Open to cloud security, DevSecOps, and vulnerability management roles across
-      Belgium and the EU. Long term, working toward NATO and EU institutional
-      security work.
+      Happy to talk about cloud security, vulnerability management, DevSecOps and
+      AI security. Long term, working toward NATO and EU institutional security work.
     </p>
     <div class="contact-row">
       <a href="mailto:ogan.yunus@hotmail.com">ogan.yunus@hotmail.com</a>
@@ -597,7 +760,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Yunus Ogan, last updated 2026</div>
+  <div class="wrap">Yunus Ogan, last updated November 2026</div>
 </footer>
 
 </body>
